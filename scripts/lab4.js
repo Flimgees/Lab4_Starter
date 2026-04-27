@@ -6,16 +6,18 @@
  * @returns The sum of the two numbers if add is true and false otherwise.
  */
 function sumValues(num1, num2, add) {
-    if (add) {
-        const result = 0;
 
-        result = num1 + num2;
+    if (!add) return false;
 
-        return result;
+    if (typeof num1 !== 'number' || typeof num2 !== 'number')
+    {
+        return false;
     }
-    else {
-        return !add;
-    }
+
+    let result = num1 + num2;
+
+    return result;
+    
 }
 
 /**
@@ -26,10 +28,21 @@ function sumValues(num1, num2, add) {
  */
 function discountPrices(prices, discount) {
     const discounted = []
+
+    if (!Array.isArray(prices) || typeof discount != 'number')
+    {
+        return false;
+    }
+
     const length = prices.length;
-    let discountedPrice = 0
+
+    if (length == 0)
+    {
+        return false;
+    }
+    
     for(let i = 0; i < length; i++) {
-        discountedPrice += prices[i] * (1 - discount);
+        let discountedPrice = prices[i] * (1 - discount);
         discounted.push(discountedPrice);
     }
 
